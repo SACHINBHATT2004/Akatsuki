@@ -10,6 +10,7 @@ Included modules:
 - Crowd Coupon Generator
 - GEU Scholarship Calculator
 - Excel Date Updater
+- Sheet Splitter
 
 This update:
 - Added Smart Excel Toolkit as the sixth module.
@@ -27,9 +28,13 @@ Module symbols:
 - Crowd Coupon Generator — Hidan / Triple-bladed Scythe
 - GEU Scholarship Calculator — Kakuzu / Stitched Heart
 - Excel Date Updater — Blood Seal / Calendar Stamp (original symbol)
+- Sheet Splitter — Severing Blade / Split Sheet (original symbol)
 
 Latest update: Excel Date Updater added as the seventh module.
 See UPDATE_NOTES_EXCEL_DATE_UPDATER.txt.
+
+Latest update: Sheet Splitter added as the eighth module.
+See UPDATE_NOTES_SHEET_SPLITTER.txt.
 
 GITHUB PAGES:
 Upload the contents of this folder to the repository root, then use:

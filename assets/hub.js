@@ -48,6 +48,12 @@
       subtitle: 'Write dates into matching Excel rows by ID',
       path: './modules/excel-date-updater/index.html',
       logo: './assets/logos/excel-date-updater.svg'
+    },
+    'sheet-splitter': {
+      title: 'Sheet Splitter',
+      subtitle: 'Split one workbook into module workbooks',
+      path: './modules/sheet-splitter/index.html',
+      logo: './assets/logos/sheet-splitter.svg'
     }
   });
 

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheet Splitter · AKATSUKI</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/logos/sheet-splitter.svg">
+<script>
+  // Inside AKATSUKI: share the theme setting with the hub (same localStorage key)
+  window.SS_CONFIG = {themeKey: 'akatsuki_hub_theme', defaultTheme: 'dark', palette: ['#ff3d45','#ff8d35','#a98bff','#58e596','#4fb6ff','#ffd166','#ff5c8a','#bda5ff','#2fd3c0','#ff7a59','#e36ae6','#8fcf3c']};
+</script>
+<script>{const C=window.SS_CONFIG||{},r=document.documentElement;let c=null;try{c=localStorage.getItem(C.themeKey||"ss-theme")}catch(e){}r.dataset.mode=c||C.defaultTheme||r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/akatsuki.css">
+</head>
+<body>
+
+<div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav g">
+  <div class="brand">
+    <img src="../../assets/logos/sheet-splitter.svg" alt="" aria-hidden="true">
+    Sheet Splitter
+  </div>
+  <button class="ib" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" hidden disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button class="ib" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" hidden disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+  <button class="ib" id="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+</nav>
+
+<main>
+<section class="hero" id="up">
+  <h1>Split one workbook into clean modules</h1>
+  <p class="lead">Upload an Excel file, choose how many modules you need, drop each sheet where it belongs, and get every module back as its own workbook with its formatting intact.</p>
+  <div class="drop g" id="drop" role="button" tabindex="0" aria-label="Upload an Excel file">
+    <svg class="art" viewBox="0 0 380 170" fill="none" aria-hidden="true">
+      <rect x="18" y="26" width="138" height="118" rx="16" fill="var(--fld)" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="18" y="26" width="138" height="24" rx="16" fill="currentColor" opacity=".06"/>
+      <path d="M18 74h138M18 98h138M18 122h138M64 50v94M110 50v94" stroke="currentColor" opacity=".12"/>
+      <rect x="32" y="150" width="26" height="9" rx="4.5" fill="#ff3d45"/><rect x="62" y="150" width="26" height="9" rx="4.5" fill="#ff8d35"/><rect x="92" y="150" width="26" height="9" rx="4.5" fill="#a98bff"/>
+      <path class="flow" d="M160 85C205 85 205 38 246 38" stroke="#ff3d45" stroke-width="2" stroke-linecap="round"/>
+      <path class="flow" d="M160 85H246" stroke="#ff8d35" stroke-width="2" stroke-linecap="round"/>
+      <path class="flow" d="M160 85C205 85 205 132 246 132" stroke="#a98bff" stroke-width="2" stroke-linecap="round"/>
+      <g class="bk"><rect x="250" y="18" width="112" height="40" rx="12" fill="#ff3d45" fill-opacity=".16" stroke="#ff3d45" stroke-opacity=".55"/><path d="M264 33h50M264 43h34" stroke="#ff3d45" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+      <g class="bk"><rect x="250" y="65" width="112" height="40" rx="12" fill="#ff8d35" fill-opacity=".16" stroke="#ff8d35" stroke-opacity=".55"/><path d="M264 80h56M264 90h28" stroke="#ff8d35" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+      <g class="bk"><rect x="250" y="112" width="112" height="40" rx="12" fill="#a98bff" fill-opacity=".16" stroke="#a98bff" stroke-opacity=".55"/><path d="M264 127h44M264 137h38" stroke="#a98bff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+    </svg>
+    <h2>Drop your Excel file here</h2>
+    <p>.xlsx · .xlsm · .xls · .ods · .csv</p>
+    <span class="btn">Choose file</span>
+  </div>
+  <input class="vh" type="file" id="file" accept=".xlsx,.xlsm,.xls,.xlsb,.ods,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" tabindex="-1">
+  <div class="hrow"><button class="btn sec sm" id="demo">Try a sample workbook</button><span class="note">Everything runs in your browser. The file is never uploaded anywhere.</span></div>
+</section>
+
+<section class="work" id="work" hidden>
+  <div class="fbar g">
+    <div class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 9.5v11"/></svg></div>
+    <div class="fmeta"><b id="fname"></b><span id="finfo"></span></div>
+    <button class="btn sec sm" id="change">Change file</button>
+  </div>
+  <div class="board">
+    <aside id="panel" class="g" aria-label="Sheets">
+      <button class="ph" id="pt" aria-expanded="true" aria-controls="pb"><span>Sheets</span><b id="pc">0</b><span class="pa" id="pa"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button>
+      <div class="pb" id="pb"><div class="pin">
+        <div class="srch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search sheets" autocomplete="off" spellcheck="false" aria-label="Search sheets"></div>
+        <div class="seg" id="seg"><button data-f="all" class="on">All<i id="nAll"></i></button><button data-f="un">Unassigned<i id="nUn"></i></button><button data-f="as">Assigned<i id="nAs"></i></button></div>
+        <label class="sall"><input type="checkbox" class="ck" id="all"><span>Select all shown</span></label>
+        <div class="list" id="list" role="list"></div>
+        <div class="empty" id="lempty" hidden>No sheets here.</div>
+        <div class="bulk" id="bulk" hidden><span id="bn"></span><div class="bm" id="bm"></div><button class="lnk" id="bclr">Clear</button></div>
+      </div></div>
+    </aside>
+
+    <div>
+      <div class="mh">
+        <div><h2>Modules</h2><p class="sub">Name each module, then drop sheets into it.</p></div>
+        <div class="step"><span>How many modules?</span><div class="stp"><button id="mminus" aria-label="Fewer modules">−</button><input id="mc" type="number" min="1" max="26" value="4" inputmode="numeric" aria-label="Number of modules"><button id="mplus" aria-label="More modules">+</button></div></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <div class="fin g" id="fin">
+    <div class="prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
+    <label class="tog"><input type="checkbox" class="sw" id="rest">Also save unassigned sheets as a file</label>
+    <button class="btn" id="go">Finish</button>
+  </div>
+</section>
+</main>
+
+<div class="ov" id="dlg" hidden>
+  <div class="dc" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div id="busy">
+      <svg class="ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="5"/><path d="M28 5a23 23 0 0 1 23 23" fill="none" stroke="#4f8cff" stroke-width="5" stroke-linecap="round"/></svg>
+      <h3 id="dt">Building workbooks</h3>
+      <p class="sub" id="bstep"></p>
+      <div class="bar"><i id="bbar"></i></div>
+    </div>
+    <div id="done" hidden>
+      <div class="okc"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15.5 5.5 5.5L23.5 9"/></svg></div>
+      <h3 id="dt2"></h3>
+      <p class="sub" id="dsub"></p>
+      <div class="dact"><button class="btn" id="deach">Download all as Excel</button><button class="btn sec" id="dzip">Download all as one .zip</button></div>
+      <div class="dlist" id="dlist"></div>
+      <button class="lnk" id="dback" style="margin-top:12px">Back to editing</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button class="lnk" id="tundo" hidden>Undo</button></div>
+<div class="ghost" id="ghost" aria-hidden="true"><span class="tx"></span><b></b></div>
+
+<script src="lib/jszip.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

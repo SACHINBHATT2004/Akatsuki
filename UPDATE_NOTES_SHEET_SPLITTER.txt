@@ -1,0 +1,31 @@
+SHEET SPLITTER — NEW MODULE (8th)
+
+What it does
+- Upload one Excel file, choose how many modules you want and name them.
+- Put each sheet into a module: drag it onto a module card, pick the module from the
+  sheet's menu, or search + "Select all shown" + click a module.
+- Assigned sheets turn the module's colour and show the module name beside them.
+- The small download icon on a module card downloads just that module as Excel.
+- Finish downloads every module as its own Excel file. "Download all as one .zip"
+  in the finish window gives all of them in one zip.
+- .xlsx/.xlsm sheets are copied exactly (styles, merges, widths, formulas, print setup).
+  A formula pointing at a sheet that is not in the same module keeps its last value.
+- Undo/redo (Ctrl+Z / Ctrl+Shift+Z). Everything runs in the browser, offline.
+
+Added
+- modules/sheet-splitter/ : the module (index.html, css/, js/, lib/ JSZip + SheetJS, fonts/).
+  css/akatsuki.css is the red/black AKATSUKI theme layer, loaded after css/style.css.
+- assets/logos/sheet-splitter.svg : module symbol (sheet cut in two by a red blade),
+  an original symbol drawn in the same dark-metal / red style as the others.
+- Dashboard card "Sheet Splitter" (badge SPLITTER). Active tools count 07 -> 08.
+
+Small shared changes
+- assets/hub.js : added the module to moduleMap. No other logic changed.
+- assets/hub.css : one new line, .symbol-blade accent colour.
+
+Theme
+- The module uses the hub's theme key (akatsuki_hub_theme), so the hub toggle and the
+  module toggle stay in sync both ways.
+
+Not changed
+- All seven existing module folders.

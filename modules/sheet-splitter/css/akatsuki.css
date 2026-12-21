@@ -1,0 +1,62 @@
+/* =========================================================
+   AKATSUKI theme layer for Sheet Splitter
+   Loaded after style.css. Re-colours the glass UI with the hub's
+   red/black palette and artwork. Layout and behaviour are unchanged.
+   Paths are relative to this file: modules/sheet-splitter/css/
+   ========================================================= */
+
+:root {
+  --bg: #f4eded; --ink: #1c0d10; --mute: #715c60; --red: #d51a23;
+  --gl: rgba(255, 255, 255, .68); --gl2: rgba(255, 250, 250, .96); --fld: rgba(255, 255, 255, .72);
+  --line: rgba(91, 19, 25, .14); --hi: rgba(255, 255, 255, .95); --sh: rgba(91, 13, 20, .22);
+  --o1: rgba(213, 26, 35, .14); --o2: rgba(138, 7, 16, .1); --o3: rgba(255, 141, 53, .1);
+  --grad: linear-gradient(95deg, #8a0710 0%, #d51a23 100%);
+}
+:root[data-mode=dark] {
+  --bg: #050506; --ink: #fff5f6; --mute: #c5a9ad; --red: #ff3038;
+  --gl: rgba(15, 10, 12, .64); --gl2: rgba(24, 12, 15, .96); --fld: rgba(8, 6, 8, .55);
+  --line: rgba(255, 65, 73, .2); --hi: rgba(255, 190, 194, .1); --sh: rgba(0, 0, 0, .85);
+  --o1: rgba(255, 48, 56, .26); --o2: rgba(120, 0, 8, .42); --o3: rgba(255, 48, 56, .12);
+  --grad: linear-gradient(95deg, #720811 0%, #c3121c 55%, #ff3038 100%);
+}
+html { background: var(--bg); }
+body { font-family: Inter, Geist, "Segoe UI", Arial, sans-serif; }
+
+/* hub artwork behind the glass, dimmed so text stays easy to read */
+.fx { background: linear-gradient(rgba(244, 237, 237, .9), rgba(244, 237, 237, .94)), url("../../../assets/akatsuki-background.png") center / cover no-repeat; }
+:root[data-mode=dark] .fx { background: linear-gradient(rgba(5, 5, 6, .86), rgba(12, 4, 6, .9)), url("../../../assets/akatsuki-background.png") center / cover no-repeat; }
+
+:focus-visible { outline-color: var(--red); }
+
+/* brand symbol in the top bar */
+.brand img { width: 34px; height: 34px; padding: 3px; border-radius: 10px; background: linear-gradient(145deg, rgba(255, 48, 56, .18), rgba(0, 0, 0, .25)); border: 1px solid rgba(255, 48, 56, .34); filter: drop-shadow(0 0 6px rgba(255, 48, 56, .35)); }
+:root:not([data-mode=dark]) .brand img { background: linear-gradient(145deg, #2a1416, #120a0b); }
+.brand { letter-spacing: .02em; }
+
+/* primary buttons: red blade gradient */
+.btn:not(.sec) { background: var(--grad); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -2px 6px rgba(60, 0, 6, .35), 0 12px 26px -12px rgba(255, 48, 56, .75); }
+.btn:not(.sec):hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 16px 34px -12px rgba(255, 48, 56, .95); }
+.btn:not(.sec)::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); }
+.btn.sec:hover, .ib:hover { border-color: rgba(255, 48, 56, .4); }
+
+/* upload */
+.drop::before { background: conic-gradient(from var(--a), #ff3038, #7b0710, #ff8d35, #ff3038); }
+.drop.over { box-shadow: inset 0 1px 0 var(--hi), 0 0 0 8px rgba(255, 48, 56, .14), 0 40px 80px -30px var(--sh); }
+.fic { background: rgba(255, 48, 56, .16); color: var(--red); }
+
+/* inputs and controls */
+.srch input:focus { border-color: rgba(255, 48, 56, .5); box-shadow: 0 0 0 4px rgba(255, 48, 56, .12); }
+.ck:checked, .ck:indeterminate { background: var(--red); border-color: var(--red); }
+.ck::after { background: #fff; }
+.sw:checked { background: var(--red); }
+.seg button.on { box-shadow: 0 4px 14px -6px var(--sh), inset 0 0 0 1px rgba(255, 48, 56, .25); }
+.row.sel { box-shadow: inset 0 0 0 1.5px var(--red); }
+#panel.over { border-color: var(--red); box-shadow: 0 0 0 4px rgba(255, 48, 56, .16); }
+.ghost b { background: var(--red); color: #fff; }
+.stp button:hover { color: var(--red); }
+
+/* progress and finish */
+.bar i { background: linear-gradient(90deg, #7b0710, #ff3038 60%, #ff8d35); box-shadow: 0 0 12px rgba(255, 48, 56, .6); }
+.ring path { stroke: var(--red); }
+.okc { background: linear-gradient(135deg, #ff3038, #7b0710); box-shadow: 0 0 30px -6px rgba(255, 48, 56, .8); }
+.toast.err { border-color: rgba(255, 48, 56, .6); }
