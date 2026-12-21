@@ -27,5 +27,15 @@ Theme
 - The module uses the hub's theme key (akatsuki_hub_theme), so the hub toggle and the
   module toggle stay in sync both ways.
 
+- index.html, module.html : hub.css / hub.js links now end in ?v=8 so browsers and
+  GitHub Pages load the new files at once instead of an old cached copy.
+
+Upload to GitHub
+- Upload everything INSIDE the Akatsuki-main folder to the repository root
+  (index.html, module.html, assets/, modules/, .nojekyll at the top level).
+- Make sure modules/sheet-splitter/ (with css/, js/, lib/, fonts/) and
+  assets/logos/sheet-splitter.svg are in the commit, and assets/hub.js is replaced.
+- After the Pages deploy turns green, open the site once with Ctrl+Shift+R.
+
 Not changed
 - All seven existing module folders.
