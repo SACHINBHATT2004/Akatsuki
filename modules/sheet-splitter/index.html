@@ -7,18 +7,17 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/logos/sheet-splitter.svg">
 <script>
   // Inside AKATSUKI: share the theme setting with the hub (same localStorage key)
-  window.SS_CONFIG = {themeKey: 'akatsuki_hub_theme', defaultTheme: 'dark', palette: ['#ff3d45','#ff8d35','#a98bff','#58e596','#4fb6ff','#ffd166','#ff5c8a','#bda5ff','#2fd3c0','#ff7a59','#e36ae6','#8fcf3c']};
+  window.SS_CONFIG = {themeKey: 'akatsuki_hub_theme', defaultTheme: 'dark'};
 </script>
 <script>{const C=window.SS_CONFIG||{},r=document.documentElement;let c=null;try{c=localStorage.getItem(C.themeKey||"ss-theme")}catch(e){}r.dataset.mode=c||C.defaultTheme||r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}</script>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/akatsuki.css">
 </head>
 <body>
 
 <div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="nav g">
   <div class="brand">
-    <img src="../../assets/logos/sheet-splitter.svg" alt="" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="14" height="17" rx="4" fill="#4f8cff"/><rect x="8" y="4.5" width="14" height="17" rx="4" fill="#22c3a6" opacity=".9"/><rect x="13" y="2" width="13" height="17" rx="4" fill="#ff7a59" opacity=".9"/></svg>
     Sheet Splitter
   </div>
   <button class="ib" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" hidden disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
@@ -35,13 +34,13 @@
       <rect x="18" y="26" width="138" height="118" rx="16" fill="var(--fld)" stroke="var(--line)" stroke-width="1.5"/>
       <rect x="18" y="26" width="138" height="24" rx="16" fill="currentColor" opacity=".06"/>
       <path d="M18 74h138M18 98h138M18 122h138M64 50v94M110 50v94" stroke="currentColor" opacity=".12"/>
-      <rect x="32" y="150" width="26" height="9" rx="4.5" fill="#ff3d45"/><rect x="62" y="150" width="26" height="9" rx="4.5" fill="#ff8d35"/><rect x="92" y="150" width="26" height="9" rx="4.5" fill="#a98bff"/>
-      <path class="flow" d="M160 85C205 85 205 38 246 38" stroke="#ff3d45" stroke-width="2" stroke-linecap="round"/>
-      <path class="flow" d="M160 85H246" stroke="#ff8d35" stroke-width="2" stroke-linecap="round"/>
-      <path class="flow" d="M160 85C205 85 205 132 246 132" stroke="#a98bff" stroke-width="2" stroke-linecap="round"/>
-      <g class="bk"><rect x="250" y="18" width="112" height="40" rx="12" fill="#ff3d45" fill-opacity=".16" stroke="#ff3d45" stroke-opacity=".55"/><path d="M264 33h50M264 43h34" stroke="#ff3d45" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
-      <g class="bk"><rect x="250" y="65" width="112" height="40" rx="12" fill="#ff8d35" fill-opacity=".16" stroke="#ff8d35" stroke-opacity=".55"/><path d="M264 80h56M264 90h28" stroke="#ff8d35" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
-      <g class="bk"><rect x="250" y="112" width="112" height="40" rx="12" fill="#a98bff" fill-opacity=".16" stroke="#a98bff" stroke-opacity=".55"/><path d="M264 127h44M264 137h38" stroke="#a98bff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+      <rect x="32" y="150" width="26" height="9" rx="4.5" fill="#4f8cff"/><rect x="62" y="150" width="26" height="9" rx="4.5" fill="#22c3a6"/><rect x="92" y="150" width="26" height="9" rx="4.5" fill="#ff7a59"/>
+      <path class="flow" d="M160 85C205 85 205 38 246 38" stroke="#4f8cff" stroke-width="2" stroke-linecap="round"/>
+      <path class="flow" d="M160 85H246" stroke="#22c3a6" stroke-width="2" stroke-linecap="round"/>
+      <path class="flow" d="M160 85C205 85 205 132 246 132" stroke="#ff7a59" stroke-width="2" stroke-linecap="round"/>
+      <g class="bk"><rect x="250" y="18" width="112" height="40" rx="12" fill="#4f8cff" fill-opacity=".16" stroke="#4f8cff" stroke-opacity=".55"/><path d="M264 33h50M264 43h34" stroke="#4f8cff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+      <g class="bk"><rect x="250" y="65" width="112" height="40" rx="12" fill="#22c3a6" fill-opacity=".16" stroke="#22c3a6" stroke-opacity=".55"/><path d="M264 80h56M264 90h28" stroke="#22c3a6" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+      <g class="bk"><rect x="250" y="112" width="112" height="40" rx="12" fill="#ff7a59" fill-opacity=".16" stroke="#ff7a59" stroke-opacity=".55"/><path d="M264 127h44M264 137h38" stroke="#ff7a59" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
     </svg>
     <h2>Drop your Excel file here</h2>
     <p>.xlsx · .xlsm · .xls · .ods · .csv</p>

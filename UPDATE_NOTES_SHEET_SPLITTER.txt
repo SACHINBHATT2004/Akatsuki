@@ -14,7 +14,7 @@ What it does
 
 Added
 - modules/sheet-splitter/ : the module (index.html, css/, js/, lib/ JSZip + SheetJS, fonts/).
-  css/akatsuki.css is the red/black AKATSUKI theme layer, loaded after css/style.css.
+  It keeps its own glass design and colours (not re-themed red/black).
 - assets/logos/sheet-splitter.svg : module symbol (sheet cut in two by a red blade),
   an original symbol drawn in the same dark-metal / red style as the others.
 - Dashboard card "Sheet Splitter" (badge SPLITTER). Active tools count 07 -> 08.
@@ -24,8 +24,8 @@ Small shared changes
 - assets/hub.css : one new line, .symbol-blade accent colour.
 
 Theme
-- The module uses the hub's theme key (akatsuki_hub_theme), so the hub toggle and the
-  module toggle stay in sync both ways.
+- The module keeps its own look, but uses the hub's theme key (akatsuki_hub_theme), so
+  switching light/dark in the hub or in the module changes both.
 
 - index.html, module.html : hub.css / hub.js links now end in ?v=8 so browsers and
   GitHub Pages load the new files at once instead of an old cached copy.
